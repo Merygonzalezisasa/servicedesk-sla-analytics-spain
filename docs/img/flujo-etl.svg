@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9AA7BF"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="600" fill="#1B2A4A">Pipeline de datos · Python</text>
+  <text x="400" y="62" text-anchor="middle" font-size="13" fill="#6B7A99">reproducible con semilla fija · carga idempotente</text>
+
+  <g font-size="14" fill="#1B2A4A">
+    <!-- Fuentes -->
+    <rect x="30" y="110" width="170" height="64" rx="10" fill="#FDF6E7" stroke="#E8B04B" stroke-width="1.6"/>
+    <text x="115" y="138" text-anchor="middle" font-weight="600">Open-Meteo</text>
+    <text x="115" y="158" text-anchor="middle" font-size="12" fill="#6B7A99">clima diario de Madrid</text>
+    <rect x="30" y="200" width="170" height="64" rx="10" fill="#FDF6E7" stroke="#E8B04B" stroke-width="1.6"/>
+    <text x="115" y="228" text-anchor="middle" font-weight="600">Nager.Date + BOCM</text>
+    <text x="115" y="248" text-anchor="middle" font-size="12" fill="#6B7A99">festivos nacionales y locales</text>
+    <rect x="30" y="290" width="170" height="64" rx="10" fill="#FDF6E7" stroke="#E8B04B" stroke-width="1.6"/>
+    <text x="115" y="318" text-anchor="middle" font-weight="600">Generador sintético</text>
+    <text x="115" y="338" text-anchor="middle" font-size="12" fill="#6B7A99">tickets · reloj de SLA</text>
+
+    <!-- Scripts -->
+    <rect x="290" y="110" width="200" height="54" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.6"/>
+    <text x="390" y="142" text-anchor="middle">extract_*.py · reintentos</text>
+    <rect x="290" y="200" width="200" height="54" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.6"/>
+    <text x="390" y="232" text-anchor="middle">load_to_postgres.py · upsert</text>
+    <rect x="290" y="290" width="200" height="54" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.6"/>
+    <text x="390" y="322" text-anchor="middle">verificar_carga.py · 20 controles</text>
+
+    <!-- Destinos -->
+    <rect x="590" y="130" width="180" height="70" rx="10" fill="#EAF4EE" stroke="#3E9A7A" stroke-width="1.6"/>
+    <text x="680" y="162" text-anchor="middle" font-weight="600">PostgreSQL 16</text>
+    <text x="680" y="182" text-anchor="middle" font-size="12" fill="#6B7A99">167.940 filas · vistas</text>
+    <rect x="590" y="240" width="180" height="54" rx="10" fill="#EEF3FA" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="680" y="272" text-anchor="middle" font-weight="600">Power BI</text>
+    <rect x="590" y="320" width="180" height="54" rx="10" fill="#EEF3FA" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="680" y="352" text-anchor="middle" font-weight="600">Jupyter</text>
+  </g>
+
+  <g stroke="#9AA7BF" stroke-width="1.6" fill="none" marker-end="url(#f)">
+    <path d="M200 142 L288 137"/>
+    <path d="M200 232 L288 140"/>
+    <path d="M200 322 L240 322 L240 227 L288 227"/>
+    <path d="M390 164 L390 198"/>
+    <path d="M390 254 L390 288"/>
+    <path d="M490 227 L588 170"/>
+    <path d="M680 200 L680 238"/>
+    <path d="M770 165 L785 165 L785 347 L772 347"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-size="13" fill="#6B7A99">Prueba de sabotaje: un dato roto a propósito se detecta por 3 vías y el upsert lo repara</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="600" fill="#1B2A4A">Esquema estrella · PostgreSQL</text>
+  <text x="400" y="62" text-anchor="middle" font-size="13" fill="#6B7A99">servicedesk · 12 tablas · 7 vistas · 30 índices · ~40 CHECK</text>
+  <g stroke="#9AA7BF" stroke-width="1.6">
+    <line x1="400" y1="270" x2="130" y2="130"/>
+    <line x1="400" y1="270" x2="400" y2="130"/>
+    <line x1="400" y1="270" x2="670" y2="130"/>
+    <line x1="400" y1="270" x2="130" y2="410"/>
+    <line x1="400" y1="270" x2="400" y2="420"/>
+    <line x1="400" y1="270" x2="670" y2="410"/>
+  </g>
+  <g font-size="15" fill="#1B2A4A">
+    <rect x="45" y="100" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="130" y="126" text-anchor="middle" font-weight="600">dim_cliente</text>
+    <text x="130" y="146" text-anchor="middle" font-size="12" fill="#6B7A99">Gold · Silver · Bronze</text>
+    <rect x="315" y="100" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="400" y="126" text-anchor="middle" font-weight="600">dim_sla</text>
+    <text x="400" y="146" text-anchor="middle" font-size="12" fill="#6B7A99">tipo × prioridad</text>
+    <rect x="585" y="100" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="670" y="126" text-anchor="middle" font-weight="600">dim_agente</text>
+    <text x="670" y="146" text-anchor="middle" font-size="12" fill="#6B7A99">+ ausencias</text>
+    <rect x="45" y="380" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="130" y="406" text-anchor="middle" font-weight="600">dim_departamento</text>
+    <text x="130" y="426" text-anchor="middle" font-size="12" fill="#6B7A99">N1 · N2 · Infra · …</text>
+    <rect x="315" y="390" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="400" y="416" text-anchor="middle" font-weight="600">dim_tiempo · sprint</text>
+    <text x="400" y="436" text-anchor="middle" font-size="12" fill="#6B7A99">festivos · clima</text>
+    <rect x="585" y="380" width="170" height="60" rx="10" fill="#F4F5F7" stroke="#4A90A4" stroke-width="1.6"/>
+    <text x="670" y="406" text-anchor="middle" font-weight="600">facturación sprint</text>
+    <text x="670" y="426" text-anchor="middle" font-size="12" fill="#6B7A99">tramos de ajuste</text>
+  </g>
+  <rect x="300" y="235" width="200" height="70" rx="12" fill="#FBEDE6" stroke="#D9784F" stroke-width="2"/>
+  <text x="400" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="#1B2A4A">fact_ticket</text>
+  <text x="400" y="288" text-anchor="middle" font-size="12" fill="#6B7A99">25.300 tickets · historial de estados</text>
+</svg>
