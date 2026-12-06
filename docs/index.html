@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brújula SLA Analytics</title>
+<meta name="description" content="Análisis del cumplimiento del SLA de un service desk B2B en España: APIs reales, ETL en Python, PostgreSQL, Power BI y análisis estadístico. Proyecto de Rosmary González.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231F3A5F'/%3E%3Cpath d='M16 5l4 11-4 11-4-11z' fill='%23F28C4A'/%3E%3Cpath d='M16 16l4 0-4 11z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --azul: #2E6DB4;
+    --marino: #1F3A5F;
+    --verde: #1E7B5C;
+    --rojo: #C0392B;
+    --naranja: #F28C4A;
+    --ambar: #B7791F;
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #ECEFF3;
+    --border: #D5DAE1;
+    --text: #1B2533;
+    --text-2: #4A5563;
+    --accent: var(--azul);
+    --hero-bg: var(--marino);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1722;
+      --surface: #172131;
+      --surface-2: #1E2A3D;
+      --border: #2C3A50;
+      --text: #E6EBF2;
+      --text-2: #A7B3C4;
+      --accent: #6FA3E0;
+      --verde: #3FB68B;
+      --rojo: #E8705F;
+      --hero-bg: #0B1E35;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1722;
+    --surface: #172131;
+    --surface-2: #1E2A3D;
+    --border: #2C3A50;
+    --text: #E6EBF2;
+    --text-2: #A7B3C4;
+    --accent: #6FA3E0;
+    --verde: #3FB68B;
+    --rojo: #E8705F;
+    --hero-bg: #0B1E35;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* Navegación */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+  nav ul a { color: var(--text-2); text-decoration: none; font-size: 14px; white-space: nowrap; }
+  nav ul a:hover { color: var(--accent); }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* Portada */
+  .hero { background: var(--hero-bg); color: #fff; padding: 72px 0 64px; }
+  .hero .kicker { color: var(--naranja); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0 0 12px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 16px; max-width: 820px; }
+  .hero p.lead { font-size: 18px; color: #C9D6E8; max-width: 720px; margin: 0 0 28px; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 32px; padding: 0; list-style: none; }
+  .pipeline li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .pipeline li.arrow { background: none; border: 0; padding: 0; color: var(--naranja); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: var(--naranja); color: #1B2533; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* Secciones */
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  .section-intro { color: var(--text-2); max-width: 760px; margin: 0 0 32px; }
+
+  /* Cifras */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin-top: -40px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .stat .value { font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--accent); }
+  .stat .value.neg { color: var(--rojo); }
+  .stat .label { color: var(--text-2); font-size: 14px; margin-top: 6px; }
+
+  /* Preguntas */
+  .questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .q { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .q .num { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+  .q h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .q .tech { font-size: 13px; color: var(--text-2); }
+  .q .tech b { color: var(--text); font-weight: 600; }
+  .q .result { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 15px; }
+
+  /* Hallazgos */
+  .finding { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; padding: 32px 0; }
+  .finding + .finding { border-top: 1px dashed var(--border); }
+  .finding .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--naranja); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px; }
+  .finding h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; }
+  .finding p { margin: 0 0 12px; color: var(--text-2); }
+  .finding p b { color: var(--text); }
+  .finding .action { background: var(--surface); border-left: 4px solid var(--verde); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 15px; }
+  .finding .action b { color: var(--verde); }
+  .chart { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: zoom-in; }
+  @media (max-width: 860px) { .finding { grid-template-columns: 1fr; gap: 16px; } }
+
+  /* Galería del informe */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+  .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .gallery img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; cursor: zoom-in; width: 100%; }
+  .gallery figcaption { padding: 10px 12px; font-size: 14px; }
+  .gallery figcaption span { display: block; color: var(--text-2); font-size: 13px; }
+
+  /* Arquitectura */
+  .arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; counter-reset: paso; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; position: relative; }
+  .step::before { counter-increment: paso; content: counter(paso); position: absolute; top: 14px; right: 16px; font-weight: 700; color: var(--border); font-size: 26px; }
+  .step h3 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+  .step p { margin: 0; font-size: 14px; color: var(--text-2); }
+  .schema { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; }
+  .schema svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .schema .t { fill: var(--surface-2); stroke: var(--border); }
+  .schema .f { fill: var(--accent); }
+  .schema text { font: 13px "Segoe UI", system-ui, sans-serif; fill: var(--text); }
+  .schema .f-text { fill: #fff; font-weight: 600; }
+  .schema line, .schema path { stroke: var(--text-2); stroke-width: 1.2; fill: none; }
+
+  /* Stack y autora */
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+  .two-col > * { min-width: 0; }
+  td { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-2); font-weight: 600; white-space: nowrap; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .card h3 { margin: 0 0 4px; }
+  .card .role { color: var(--text-2); margin: 0 0 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; text-decoration: none; font-size: 14px; font-weight: 600; }
+  .note { margin-top: 20px; font-size: 14px; color: var(--text-2); background: var(--surface-2); border-radius: 10px; padding: 14px 16px; }
+
+  footer { padding: 32px 0 48px; color: var(--text-2); font-size: 14px; border-top: 1px solid var(--border); }
+
+  /* Visor de imágenes */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(5, 10, 20, .85); }
+  dialog img { max-width: 96vw; max-height: 88vh; border-radius: 6px; background: #fff; }
+  dialog p { color: #fff; text-align: center; margin: 8px 0 0; font-size: 14px; }
+  dialog button { position: fixed; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 32px; cursor: pointer; line-height: 1; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">🧭 Brújula SLA</a>
+    <ul>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#hallazgos">Hallazgos</a></li>
+      <li><a href="#informe">Informe</a></li>
+      <li><a href="#arquitectura">Arquitectura</a></li>
+      <li><a href="#autora">Autora</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Service Desk SLA Analytics · España</p>
+    <h1>Cuánto cuesta incumplir el SLA y qué lo explica</h1>
+    <p class="lead">Análisis de dos años de un service desk B2B con bonificaciones y penalizaciones por contrato:
+      dónde se pierde dinero en la factura y qué palancas operativas lo mueven (escalados, vacaciones,
+      festivos y calor).</p>
+    <ul class="pipeline" aria-label="Ciclo del proyecto">
+      <li>APIs reales</li><li class="arrow">→</li>
+      <li>ETL en Python</li><li class="arrow">→</li>
+      <li>PostgreSQL</li><li class="arrow">→</li>
+      <li>Power BI</li><li class="arrow">→</li>
+      <li>Análisis en Python</li><li class="arrow">→</li>
+      <li>Hallazgos accionables</li>
+    </ul>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain">Ver el código en GitHub</a>
+      <a class="btn ghost" href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain/blob/main/05_docs/business_case.md">Business case</a>
+      <a class="btn ghost" href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain/blob/main/04_analysis/eda_completo.ipynb">Cuaderno de análisis</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="value">25.300</div><div class="label">tickets en 2024–2025 · 40 clientes · 35 agentes</div></div>
+    <div class="stat"><div class="value">92 %</div><div class="label">de los tickets cumple el SLA… pero 7 de 8 clientes Gold no llegan a su 95 %</div></div>
+    <div class="stat"><div class="value neg">−68.066 €</div><div class="label">balance de SLA en 2 años (−0,62 % de 10,97 M€ facturados)</div></div>
+    <div class="stat"><div class="value">r = −0,92</div><div class="label">entre ausencias del equipo y cumplimiento mensual</div></div>
+  </div>
+</div>
+
+<section id="preguntas">
+  <div class="wrap">
+    <h2>Seis preguntas de negocio</h2>
+    <p class="section-intro">Cada pregunta se responde con una técnica concreta y una cifra que se puede accionar.</p>
+    <div class="questions">
+      <article class="q"><div class="num">1</div>
+        <h3>¿Qué % de tickets cumple el SLA y qué clientes no llegan a su objetivo?</h3>
+        <div class="tech"><b>Técnica:</b> descriptivo, % de SLA consumido, IQR</div>
+        <div class="result"><b>92 %</b> cumple, pero <b>7 de 8 clientes Gold</b> quedaron por debajo de su 95 % en 2025.</div></article>
+      <article class="q"><div class="num">2</div>
+        <h3>¿Cuál es el balance económico y dónde se concentra la penalización?</h3>
+        <div class="tech"><b>Técnica:</b> Pareto ABC</div>
+        <div class="result"><b>−68.066 €</b> en 2 años. No hay 80/20: hacen falta <b>14 de 22</b> clientes para sumar el 80 %.</div></article>
+      <article class="q"><div class="num">3</div>
+        <h3>¿Los festivos y el calor cambian el volumen y el cumplimiento?</h3>
+        <div class="tech"><b>Técnica:</b> Mann-Whitney, regresión, control de la variable de confusión</div>
+        <div class="result">Tras un festivo entra un <b>24 % más</b>; el calor <b>duplica</b> las incidencias de Infraestructura pero <b>no</b> mueve el SLA.</div></article>
+      <article class="q"><div class="num">4</div>
+        <h3>¿Cuántos tickets entrarán y cuántos agentes hacen falta en agosto?</h3>
+        <div class="tech"><b>Técnica:</b> Prophet (validado: error medio 6 tickets/día)</div>
+        <div class="result">~<b>3.400</b> tickets en el T1 2026; en agosto, <b>máximo 4 agentes de vacaciones a la vez</b> para sostener un 93 %.</div></article>
+      <article class="q"><div class="num">5</div>
+        <h3>¿Qué tickets abiertos tienen más riesgo de incumplir?</h3>
+        <div class="tech"><b>Técnica:</b> regresión logística (AUC 0,80)</div>
+        <div class="result">Cada reasignación <b>triplica</b> el riesgo; el 10 % de tickets de más riesgo contiene el <b>44,5 %</b> de los incumplimientos.</div></article>
+      <article class="q"><div class="num">6</div>
+        <h3>¿Qué perfiles de cliente hay y quién no encaja en su contrato?</h3>
+        <div class="tech"><b>Técnica:</b> K-Means (k = 3)</div>
+        <div class="result"><b>5 clientes Bronze</b> tienen el tamaño y el servicio de un Silver.</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="hallazgos">
+  <div class="wrap">
+    <h2>Siete hallazgos</h2>
+    <p class="section-intro">Cada uno en formato dato → interpretación → acción. Detalle completo en
+      <a href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain/blob/main/05_docs/insights_findings.md">insights_findings.md</a>.
+      Haz clic en un gráfico para ampliarlo.</p>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 1</span>
+        <h3>El SLA de verano lo decide la plantilla, no el calor</h3>
+        <p>Comparando todo el año, los días de más de 35 °C cumplen peor (87,5 % frente a 92,8 %). Pero también son
+          días de vacaciones. Con las <b>mismas ausencias</b> (solo julio y agosto), el calor duplica las incidencias
+          graves de Infraestructura y el cumplimiento <b>no cambia</b> (85,7 % frente a 85,3 %).</p>
+        <p>Cada punto de ausencias resta <b>0,48 puntos</b> de cumplimiento (p &lt; 0,001); el calor no tiene efecto propio.</p>
+        <div class="action"><b>Acción:</b> gestionar el SLA de verano con la política de vacaciones y poner guardia de
+          Infraestructura los días de calor extremo.</div>
+      </div>
+      <img class="chart" src="img/analisis/04_contexto_externo.png" alt="Contexto externo: ausencias, calor y cumplimiento" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 2</span>
+        <h3>En agosto caben como máximo 4 agentes de vacaciones a la vez</h3>
+        <p>Agosto es el mes con <b>menos</b> entrada y aun así el <b>peor</b> en cumplimiento (79 % en 2025, con 10 agentes
+          fuera). Para sostener un 93 %, la carga no debe pasar de <b>1,60 tickets por agente y día</b>.</p>
+        <p>Con la previsión de Prophet para agosto de 2026 (~49 tickets/día), hacen falta <b>31 agentes disponibles de 35</b>.</p>
+        <div class="action"><b>Acción:</b> fijar un cupo de vacaciones simultáneas en agosto (4 para un 93 %) antes de
+          abrir el calendario.</div>
+      </div>
+      <img class="chart" src="img/analisis/06_forecast.png" alt="Previsión de tickets con Prophet" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 3</span>
+        <h3>Cada reasignación triplica las probabilidades de incumplir</h3>
+        <p>Modelo de regresión logística entrenado con 2024 y probado con 2025: <b>AUC 0,80</b>. Cada reasignación
+          multiplica por <b>2,97</b> las probabilidades de incumplir.</p>
+        <p>Revisando solo el <b>10 % de tickets con más riesgo</b> se encuentra el <b>44,5 %</b> de los incumplimientos.</p>
+        <div class="action"><b>Acción:</b> lista diaria de escalado preventivo y mejor triaje en N1 para enviar el
+          ticket a la primera al departamento correcto.</div>
+      </div>
+      <img class="chart" src="img/analisis/07_riesgo.png" alt="Modelo de riesgo de incumplimiento" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 4 · contraintuitivo</span>
+        <h3>El departamento que mejor cumple es el que más penaliza</h3>
+        <p>Service Desk N1 tiene el <b>menor</b> incumplimiento (4,3 %) y acumula el <b>36,6 %</b> de la penalización.
+          Desarrollo incumple 1 de cada 3 tickets y solo suma el 14,8 %.</p>
+        <p>Es un <b>efecto volumen</b>: la tasa dice dónde está roto el proceso; el importe, dónde está el dinero.</p>
+        <div class="action"><b>Acción:</b> para el dinero, pequeñas mejoras en N1 (1 punto ≈ 160 tickets/año); para el
+          proceso, revisar la cadena de escalados hacia Desarrollo.</div>
+      </div>
+      <img class="chart" src="img/analisis/03_pareto.png" alt="Pareto de la penalización" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 5</span>
+        <h3>Gold recibe el mejor servicio y aun así no llega a su objetivo</h3>
+        <p>Gold cumple entre el 92 y el 96 %, más que cualquier otro nivel, pero su objetivo es el <b>95 %</b>. El 43 % de
+          sus sprints cae en tramo deficiente y otro <b>18 % queda al borde</b> (a menos de 1 punto).</p>
+        <div class="action"><b>Acción:</b> alerta de sprints «al borde» antes del cierre y revisar en la renovación si el
+          95 % es sostenible con la plantilla actual.</div>
+      </div>
+      <img class="chart" src="img/analisis/01_distribucion.png" alt="Distribución del SLA consumido" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 6</span>
+        <h3>Tras un festivo entra un 24 % más de trabajo y se cumple peor</h3>
+        <p>El primer día laborable tras un festivo entran <b>69 tickets</b> frente a 55 un lunes normal
+          (Mann-Whitney p = 3·10⁻⁵) y cumplen el <b>87,0 %</b> frente al 93,1 %.</p>
+        <p>Es predecible: los festivos se conocen con un año de antelación.</p>
+        <div class="action"><b>Acción:</b> reforzar el turno el primer día laborable tras cada festivo y puente.</div>
+      </div>
+      <img class="chart" src="img/analisis/02_estacionalidad.png" alt="Estacionalidad del volumen y del cumplimiento" loading="lazy">
+    </article>
+
+    <article class="finding">
+      <div>
+        <span class="tag">Hallazgo 7</span>
+        <h3>Cinco clientes Bronze ya reciben un servicio de Silver</h3>
+        <p>Agrupando a los clientes solo por cómo usan el servicio (K-Means), <b>5 Bronze</b> caen con los Gold y Silver:
+          152–238 usuarios (un Silver empieza en 200) e incumplimiento propio de un Silver.</p>
+        <p>La estructura es débil (silueta 0,33): es una pista para revisar caso a caso, no una segmentación cerrada.</p>
+        <div class="action"><b>Acción:</b> proponer a esos 5 clientes pasar a Silver, con más cuota y un SLA acorde a su uso.</div>
+      </div>
+      <img class="chart" src="img/analisis/05_clusters.png" alt="Perfiles de cliente con K-Means" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<section id="informe">
+  <div class="wrap">
+    <h2>El informe de Power BI</h2>
+    <p class="section-intro">8 páginas con navegación guiada desde una portada, filtro por sprint en todas y medidas DAX
+      ordenadas por familia. Modelo en TMDL e informe en PBIR, versionados en git.</p>
+    <div class="gallery">
+      <figure><img src="img/informe/00_inicio.png" alt="Portada del informe" loading="lazy"><figcaption>Portada<span>Navegación a cada página</span></figcaption></figure>
+      <figure><img src="img/informe/01_cumplimiento_de_kpis.png" alt="Cumplimiento de KPIs" loading="lazy"><figcaption>Cumplimiento de KPIs<span>15 KPI frente a su objetivo</span></figcaption></figure>
+      <figure><img src="img/informe/02_detalle_de_indicadores.png" alt="Detalle de indicadores" loading="lazy"><figcaption>Detalle de indicadores<span>KPI por tipo de ticket</span></figcaption></figure>
+      <figure><img src="img/informe/03_evolucion_del_cumplimiento.png" alt="Evolución del cumplimiento" loading="lazy"><figcaption>Evolución del cumplimiento<span>Sprint a sprint</span></figcaption></figure>
+      <figure><img src="img/informe/04_resultado_economico_del_sprint.png" alt="Resultado económico del sprint" loading="lazy"><figcaption>Resultado económico del sprint<span>Bonificación, penalización y balance</span></figcaption></figure>
+      <figure><img src="img/informe/05_impacto_economico_acumulado.png" alt="Impacto económico acumulado" loading="lazy"><figcaption>Impacto económico acumulado<span>Evolución y Pareto por cliente</span></figcaption></figure>
+      <figure><img src="img/informe/06_riesgo_por_cliente.png" alt="Riesgo por cliente" loading="lazy"><figcaption>Riesgo por cliente<span>Clientes Gold y Silver al borde</span></figcaption></figure>
+      <figure><img src="img/informe/07_tickets_por_departamento.png" alt="Tickets por departamento" loading="lazy"><figcaption>Tickets por departamento<span>Volumen y % facturable</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <div class="wrap">
+    <h2>Arquitectura</h2>
+    <p class="section-intro">Pipeline reproducible de punta a punta: con la semilla fija, el generador produce los mismos
+      datos byte a byte en cualquier equipo.</p>
+    <div class="arch">
+      <div class="step"><h3>Extracción</h3><p>Clima diario de Madrid (Open-Meteo) y festivos (Nager.Date + BOCM), con reintentos.</p></div>
+      <div class="step"><h3>Generación</h3><p>25.300 tickets sintéticos con reloj de SLA laboral y 24x7, pausas, escalados y 6 correlaciones conocidas.</p></div>
+      <div class="step"><h3>Carga</h3><p>Upsert idempotente a PostgreSQL y verificador con prueba de sabotaje.</p></div>
+      <div class="step"><h3>Modelo SQL</h3><p>Esquema en estrella, ~40 <code>CHECK</code>, 7 vistas y procedimientos de facturación por sprint.</p></div>
+      <div class="step"><h3>Power BI</h3><p>Informe de 8 páginas sobre las vistas, con DAX y Power Query.</p></div>
+      <div class="step"><h3>Análisis</h3><p>Cuaderno con estadística, Pareto, K-Means, Prophet y regresión logística.</p></div>
+    </div>
+
+    <div class="schema" role="img" aria-label="Esquema en estrella: fact_ticket en el centro con dim_cliente, dim_sla, dim_departamento, dim_agente y dim_tiempo; fact_facturacion_sprint por cliente y sprint">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+        <line x1="450" y1="140" x2="130" y2="50"/>
+        <line x1="450" y1="140" x2="340" y2="50"/>
+        <line x1="450" y1="140" x2="560" y2="50"/>
+        <line x1="450" y1="140" x2="770" y2="50"/>
+        <line x1="770" y1="50" x2="770" y2="140"/>
+        <line x1="450" y1="140" x2="450" y2="230"/>
+        <line x1="450" y1="160" x2="230" y2="160"/>
+        <line x1="80" y1="68" x2="80" y2="282"/>
+        <line x1="80" y1="282" x2="450" y2="282"/>
+        <line x1="450" y1="280" x2="680" y2="280"/>
+        <line x1="230" y1="160" x2="230" y2="230"/>
+        <line x1="230" y1="230" x2="450" y2="230"/>
+
+        <rect class="t" x="60" y="32" width="140" height="36" rx="6"/><text x="130" y="55" text-anchor="middle">dim_cliente</text>
+        <rect class="t" x="280" y="32" width="120" height="36" rx="6"/><text x="340" y="55" text-anchor="middle">dim_sla</text>
+        <rect class="t" x="480" y="32" width="160" height="36" rx="6"/><text x="560" y="55" text-anchor="middle">dim_departamento</text>
+        <rect class="t" x="700" y="32" width="140" height="36" rx="6"/><text x="770" y="55" text-anchor="middle">dim_agente</text>
+        <rect class="t" x="690" y="122" width="160" height="36" rx="6"/><text x="770" y="145" text-anchor="middle">agente_ausencia</text>
+
+        <rect class="f" x="370" y="122" width="160" height="40" rx="6"/><text class="f-text" x="450" y="147" text-anchor="middle">fact_ticket</text>
+        <rect class="t" x="120" y="142" width="180" height="36" rx="6"/><text x="210" y="165" text-anchor="middle">fact_ticket_estado</text>
+
+        <rect class="t" x="360" y="212" width="180" height="36" rx="6"/><text x="450" y="235" text-anchor="middle">dim_tiempo · dim_sprint</text>
+        <rect class="t" x="140" y="212" width="160" height="36" rx="6"/><text x="220" y="235" text-anchor="middle">clima · festivos</text>
+
+        <rect class="f" x="340" y="262" width="220" height="40" rx="6"/><text class="f-text" x="450" y="287" text-anchor="middle">fact_facturacion_sprint</text>
+        <rect class="t" x="600" y="262" width="170" height="36" rx="6"/><text x="685" y="285" text-anchor="middle">dim_tramo_ajuste</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="autora">
+  <div class="wrap two-col">
+    <div>
+      <h2>Herramientas</h2>
+      <table>
+        <tr><th>Extracción</th><td>Python, <code>requests</code> con reintentos · APIs Open-Meteo y Nager.Date</td></tr>
+        <tr><th>Datos</th><td>numpy y pandas con semilla fija · reloj de SLA propio</td></tr>
+        <tr><th>Base de datos</th><td>PostgreSQL 16 · estrella, <code>CHECK</code>, vistas, procedimientos, upsert</td></tr>
+        <tr><th>BI</th><td>Power BI (PBIP: TMDL + PBIR) · DAX · Power Query</td></tr>
+        <tr><th>Análisis</th><td>Jupyter · SciPy · statsmodels · scikit-learn · Prophet</td></tr>
+        <tr><th>Calidad</th><td>Verificador de carga con prueba de sabotaje · validación temporal de modelos</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Autora</h2>
+      <div class="card">
+        <h3>Rosmary González</h3>
+        <p class="role">Analista de datos</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/rosmary-gonzalez-isasa">LinkedIn</a>
+          <a href="https://github.com/Merygonzalezisasa">GitHub</a>
+          <a href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain">Repositorio</a>
+        </div>
+      </div>
+      <p class="note"><b>Sobre los datos.</b> Brújula Soporte IT es una <b>empresa ficticia</b>. Tickets, clientes, agentes,
+        vacaciones y contratos son <b>sintéticos</b> (reproducibles con semilla fija). El <b>clima diario de Madrid</b>
+        (<a href="https://open-meteo.com/">Open-Meteo</a>) y los <b>festivos</b>
+        (<a href="https://date.nager.at/">Nager.Date</a> y BOCM) son <b>reales</b>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Brújula Soporte IT · Service Desk SLA Analytics · Licencia MIT</div>
+</footer>
+
+<dialog id="visor">
+  <button type="button" aria-label="Cerrar">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+  const visor = document.getElementById('visor');
+  const visorImg = visor.querySelector('img');
+  const visorTxt = visor.querySelector('p');
+  document.querySelectorAll('.chart, .gallery img').forEach(img => {
+    img.addEventListener('click', () => {
+      visorImg.src = img.src;
+      visorImg.alt = img.alt;
+      visorTxt.textContent = img.alt;
+      visor.showModal();
+    });
+  });
+  visor.addEventListener('click', () => visor.close());
+</script>
+</body>
+</html>

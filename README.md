@@ -13,6 +13,8 @@ vacaciones de verano, festivos y calor).
 Cubre el ciclo completo: **APIs reales → ETL en Python → modelo en PostgreSQL → informe en Power BI →
 análisis en Python → hallazgos accionables**.
 
+> 🌐 **Web del proyecto:** [merygonzalezisasa.github.io/servicedesk-sla-analytics-spain](https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/)
+
 > **Stack:** Python (pandas, scikit-learn, statsmodels, Prophet) · PostgreSQL 16 · Power BI (TMDL/PBIR, DAX) · Jupyter · Git
 
 ![Informe de Power BI · Impacto económico acumulado](03_powerbi/screenshots/05_impacto_economico_acumulado.png)

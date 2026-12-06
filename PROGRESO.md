@@ -1,7 +1,7 @@
 # Progreso — Brújula Soporte IT · Service Desk SLA Analytics
 
 ## Estado actual
-**Fase:** 4 cerrada (la 3 sigue abierta) · **Paso:** siguiente, cerrar la 3 o empezar la 5 · **Última sesión:** 2026-11-18
+**Fase:** 4 cerrada (la 3 sigue abierta) · **Paso:** Fase 5, activar GitHub Pages · **Última sesión:** 2026-12-06
 
 ## Bitácora
 ### Fase 0 — Decidir ✅ (2026-10-15)
@@ -480,7 +480,17 @@ como un tercero · ⑥ (opcional) página web en GitHub Pages.
 - [x] `business_case.md`: organización, contratos y tramos, desafío, 6 preguntas, solución, resultado en
       una línea y alcance y limitaciones (qué no se puede concluir). Enlaces de los 3 documentos comprobados.
 - [x] (2026-11-20) Commit de la Fase 5 subido: README, capturas, `05_docs` y el PBIX actualizado.
-- [ ] Prueba de clonar como un tercero  ← ACÁ VOY
+- [x] (2026-11-20) Prueba de clonar como un tercero: clon limpio de GitHub; enlaces y archivos del README
+      existen; el generador reproduce los 12 CSV **idénticos byte a byte** (semilla fija);
+      `verificar_entorno.py` avisa bien de que falta la contraseña en `.env`. No probado: crear la base
+      desde cero (el usuario `analista` no tiene permiso CREATEDB; requiere `postgres`, SETUP §3).
+- [x] (2026-12-06) Página web en GitHub Pages: `docs/index.html` estático (sin frameworks) con la paleta del
+      proyecto, cifras clave, 6 preguntas, 7 hallazgos con sus gráficos, galería de las 8 páginas del informe,
+      arquitectura y esquema en estrella, autora y aviso de datos. Modo oscuro y visor de imágenes. Probada
+      en local (móvil sin desbordamiento, imágenes OK). Imágenes copiadas a `docs/img/` (si cambian las
+      capturas o los PNG, volver a copiarlas). Enlace añadido al README.
+- [ ] Activar Pages en GitHub (Settings → Pages → rama `main`, carpeta `/docs`) y comprobar la URL
+      https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/  ← ACÁ VOY
 
 ## Dudas abiertas
 - Tiempos concretos de la matriz SLA y de los tramos: abiertos a ajuste antes de la Fase 1.
