@@ -25,28 +25,18 @@
     font-family:"Segoe UI","Segoe UI Variable",system-ui,-apple-system,sans-serif;
     line-height:1.55; -webkit-font-smoothing:antialiased;
   }
-  .envoltorio{max-width:1120px; margin:0 auto; padding:56px 24px 40px;}
+  .envoltorio{max-width:1120px; margin:0 auto; padding:28px 24px 40px;}
 
-  /* ---------- cabecera ---------- */
-  header{text-align:center; margin-bottom:52px;}
-  h1{font-size:clamp(1.9rem,4.5vw,2.7rem); font-weight:600; margin:0 0 6px; letter-spacing:-.02em;}
-  .rol{font-size:clamp(.95rem,2vw,1.1rem); color:var(--coral); font-weight:600; margin:0 0 20px;}
-  .enlaces{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:26px;}
-  .enlaces a{
-    display:inline-flex; align-items:center; gap:7px;
-    padding:8px 16px; border:1px solid var(--borde); border-radius:999px;
-    background:var(--blanco); color:var(--navy); text-decoration:none;
-    font-size:.88rem; font-weight:600; transition:.16s ease;
+  /* ---------- barra común del portfolio ---------- */
+  .navegacion{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:1px solid var(--borde);
   }
-  .enlaces a:hover{border-color:var(--coral); color:var(--coral); transform:translateY(-1px);}
-  .enlaces svg{width:15px; height:15px; fill:currentColor;}
-  .sobre-mi{
-    max-width:660px; margin:0 auto; color:var(--gris); font-size:.98rem;
-    background:var(--blanco); border:1px solid var(--borde); border-radius:12px;
-    padding:20px 26px; text-align:left;
-  }
-  .sobre-mi p{margin:0;}
-  .sobre-mi p + p{margin-top:8px;}
+  .logo{font-weight:700; font-size:1.2rem; color:var(--navy); text-decoration:none; letter-spacing:-.02em;}
+  .logo span{color:var(--coral);}
+  .navegacion nav{display:flex; gap:20px; flex-wrap:wrap;}
+  .navegacion nav a{color:var(--gris); text-decoration:none; font-size:.88rem; font-weight:600;}
+  .navegacion nav a:hover, .navegacion nav a[aria-current]{color:var(--coral);}
 
   /* ---------- contexto del proyecto ---------- */
   .contexto{
@@ -117,26 +107,14 @@
 <body>
 <div class="envoltorio">
 
-  <header>
-    <h1>Rosmary González Isasa</h1>
-    <p class="rol">Analista de datos · Business Intelligence</p>
-
-    <nav class="enlaces">
-      <a href="https://www.linkedin.com/in/rosmary-gonzalez-isasa" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.6 18.4 5 18.4 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        GitHub
-      </a>
+  <div class="navegacion">
+    <a class="logo" href="https://merygonzalezisasa.github.io/">RG<span>.</span></a>
+    <nav>
+      <a href="https://merygonzalezisasa.github.io/">← Portfolio</a>
+      <a href="https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/" aria-current="page">Service Desk SLA</a>
+      <a href="https://merygonzalezisasa.github.io/bi-finance-collections-es/">Finance Analytics</a>
     </nav>
-
-    <div class="sobre-mi">
-      <p>Analista de datos especializada en Power BI, DAX y modelado de datos.</p>
-      <p>Desarrollo scripts en Python para automatizar procesos de extracción y preparación de los datos y gestión de bases de datos SQL.</p>
-    </div>
-  </header>
+  </div>
 
   <div class="contexto">
     <h2>Service Desk SLA Analytics</h2>
