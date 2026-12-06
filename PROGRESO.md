@@ -1,7 +1,7 @@
 # Progreso — Brújula Soporte IT · Service Desk SLA Analytics
 
 ## Estado actual
-**Fase:** 4 cerrada (la 3 sigue abierta) · **Paso:** Fase 5, activar GitHub Pages · **Última sesión:** 2026-12-06
+**Fase:** 4 cerrada (la 3 sigue abierta) · **Paso:** Fase 5 hecha (web publicada); falta cerrar la 3 · **Última sesión:** 2026-12-06
 
 ## Bitácora
 ### Fase 0 — Decidir ✅ (2026-10-15)
@@ -489,8 +489,12 @@ como un tercero · ⑥ (opcional) página web en GitHub Pages.
       arquitectura y esquema en estrella, autora y aviso de datos. Modo oscuro y visor de imágenes. Probada
       en local (móvil sin desbordamiento, imágenes OK). Imágenes copiadas a `docs/img/` (si cambian las
       capturas o los PNG, volver a copiarlas). Enlace añadido al README.
-- [ ] Activar Pages en GitHub (Settings → Pages → rama `main`, carpeta `/docs`) y comprobar la URL
-      https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/  ← ACÁ VOY
+- [x] (2026-12-06) Pages activado (rama `main`, carpeta `/docs`). Web publicada y comprobada:
+      https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/ (15 de 15 imágenes cargan).
+      La web del otro proyecto (`bi-finance-collections-es`) sigue publicada aparte.
+
+**Siguiente:** cerrar la Fase 3 (página «Factores de contexto», `measures_documentation.md`, re-ejecutar
+las vistas con tope) ← ACÁ VOY
 
 ## Dudas abiertas
 - Tiempos concretos de la matriz SLA y de los tramos: abiertos a ajuste antes de la Fase 1.
