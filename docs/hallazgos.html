@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallazgos · Service Desk SLA Analytics · Rosmary González Isasa</title>
+<meta name="description" content="Siete hallazgos para optimizar el rendimiento operativo y económico de un Service Desk: plantilla, reasignaciones, festivos y riesgo contractual.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Del dato a la decisión · Service Desk SLA Analytics">
+<meta property="og:description" content="Siete hallazgos para optimizar el rendimiento operativo y económico del Service Desk.">
+<meta property="og:image" content="https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/img/hallazgos/04_contexto_externo.png">
+<meta property="og:url" content="https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/hallazgos.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root{
+    --navy:#1B2A4A; --coral:#D9784F; --azul:#4A90A4; --ambar:#E8B04B;
+    --gris:#6B7A99; --borde:#E4E7EC; --fondo:#F4F5F7; --blanco:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--fondo); color:var(--navy);
+    font-family:"Segoe UI","Segoe UI Variable",system-ui,-apple-system,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  .envoltorio{max-width:980px; margin:0 auto; padding:28px 24px 40px;}
+
+  /* ---------- barra común del portfolio ---------- */
+  .navegacion{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:1px solid var(--borde);
+  }
+  .logo{font-weight:700; font-size:1.2rem; color:var(--navy); text-decoration:none; letter-spacing:-.02em;}
+  .logo span{color:var(--coral);}
+  .navegacion nav{display:flex; gap:20px; flex-wrap:wrap;}
+  .navegacion nav a{color:var(--gris); text-decoration:none; font-size:.88rem; font-weight:600;}
+  .navegacion nav a:hover, .navegacion nav a[aria-current]{color:var(--coral);}
+
+  /* ---------- cabecera ---------- */
+  .cabecera{margin:30px 0 26px;}
+  .volver{display:inline-block; margin-bottom:16px; font-size:.88rem; color:var(--gris); text-decoration:none;}
+  .volver:hover{color:var(--coral);}
+  .ambito{font-size:.86rem; letter-spacing:.03em; text-transform:uppercase; color:var(--gris); margin:0 0 6px;}
+  h1{font-size:clamp(1.7rem,4vw,2.2rem); font-weight:600; margin:0 0 10px; letter-spacing:-.01em; line-height:1.2;}
+  .subtitulo{color:var(--gris); margin:0; font-size:clamp(1rem,2vw,1.1rem);}
+
+  /* ---------- resumen ---------- */
+  .resumen{
+    background:var(--blanco); border:1px solid var(--borde); border-radius:12px;
+    padding:20px 22px; margin-bottom:26px;
+  }
+  .resumen h2{font-size:1.05rem; font-weight:600; margin:0 0 8px;}
+  .resumen p{margin:0 0 10px; color:#3A4A66; font-size:.95rem;}
+  .resumen p:last-child{margin-bottom:0;}
+  .resumen b{color:var(--navy);}
+
+  /* ---------- hallazgos desplegables ---------- */
+  .lista{display:flex; flex-direction:column; gap:12px;}
+  details{
+    background:var(--blanco); border:1px solid var(--borde); border-radius:12px;
+    overflow:hidden; transition:border-color .16s ease;
+  }
+  details:hover, details[open]{border-color:var(--coral);}
+  summary{
+    list-style:none; cursor:pointer; padding:18px 22px;
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:18px; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none;}
+  .num{font-size:1.1rem; font-weight:700; color:var(--coral); min-width:28px;}
+  .titulo h3{margin:0 0 2px; font-size:1.05rem; font-weight:600;}
+  .titulo p{margin:0; font-size:.88rem; color:var(--gris);}
+  .cifra{font-size:1.35rem; font-weight:600; color:var(--coral); white-space:nowrap; text-align:right;}
+  .flecha{width:18px; height:18px; color:var(--gris); transition:transform .18s ease;}
+  details[open] .flecha{transform:rotate(180deg);}
+  @media(max-width:620px){
+    summary{grid-template-columns:auto minmax(0,1fr) auto; gap:12px; padding:16px;}
+    .cifra{grid-column:2; text-align:left; font-size:1.15rem;}
+    .flecha{grid-column:3; grid-row:1;}
+  }
+
+  .detalle{padding:4px 22px 22px 68px; border-top:1px solid var(--borde);}
+  @media(max-width:620px){.detalle{padding:4px 16px 18px;}}
+  .detalle h4{
+    font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gris);
+    margin:18px 0 6px; font-weight:600;
+  }
+  .detalle p, .detalle li{font-size:.93rem; color:#3A4A66; margin:0;}
+  .detalle ul{margin:0; padding-left:18px;}
+  .detalle li + li{margin-top:4px;}
+  .detalle b{color:var(--navy);}
+  .detalle figure{margin:18px 0 0; background:var(--fondo); border-radius:8px; padding:10px;}
+  .detalle .cautela{
+    margin-top:14px; padding:10px 14px; border-left:3px solid var(--ambar);
+    background:rgba(232,176,75,.10); font-size:.86rem; color:#3A4A66; border-radius:0 6px 6px 0;
+  }
+  .tabla{width:100%; border-collapse:collapse; font-size:.86rem; margin-top:4px;}
+  .tabla th, .tabla td{padding:6px 8px; border-bottom:1px solid var(--borde); text-align:left;}
+  .tabla th{color:var(--gris); font-weight:600; white-space:nowrap;}
+  .tabla th:first-child{white-space:normal;}
+  .desplaza{overflow-x:auto;}
+
+  .limitaciones{margin-top:26px;}
+  .limitaciones summary{grid-template-columns:minmax(0,1fr) auto;}
+
+  /* ---------- pie ---------- */
+  .aviso{margin-top:28px; font-size:.8rem; color:var(--gris); text-align:center;}
+  .aviso a{color:var(--gris);}
+  footer{
+    margin-top:44px; padding-top:26px; border-top:1px solid var(--borde);
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    font-size:.85rem; color:var(--gris);
+  }
+  footer strong{color:var(--navy); font-weight:600;}
+  footer a{color:var(--gris); text-decoration:none; border-bottom:1px solid var(--borde);}
+  footer a:hover{color:var(--coral); border-color:var(--coral);}
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <div class="navegacion">
+    <a class="logo" href="https://merygonzalezisasa.github.io/">RG<span>.</span></a>
+    <nav>
+      <a href="https://merygonzalezisasa.github.io/">← Portfolio</a>
+      <a href="https://merygonzalezisasa.github.io/servicedesk-sla-analytics-spain/" aria-current="page">Service Desk SLA</a>
+      <a href="https://merygonzalezisasa.github.io/bi-finance-collections-es/">Finance Analytics</a>
+    </nav>
+  </div>
+
+  <header class="cabecera">
+    <a class="volver" href="./">← Volver al proyecto</a>
+    <p class="ambito">Brújula Soporte IT · Business Intelligence</p>
+    <h1>Del dato a la decisión</h1>
+    <p class="subtitulo">Siete hallazgos para optimizar el rendimiento operativo y económico del Service Desk.</p>
+  </header>
+
+  <section class="resumen">
+    <h2>Resumen ejecutivo</h2>
+    <p>En 2024–2025, Brújula Soporte IT registra una facturación simulada de <b>10,97 M€</b> y un balance
+      asociado al SLA de <b>−68.066 €</b>: 74.447 € en bonificaciones frente a 142.513 € en penalizaciones.</p>
+    <p>Con un cumplimiento global del <b>92 %</b>, el riesgo de incumplimiento se asocia a tres factores
+      operativos: la <b>disponibilidad de personal</b> en agosto, las <b>reasignaciones</b> entre departamentos y
+      la <b>demanda acumulada tras los festivos</b>. El riesgo económico se concentra en los clientes Gold y
+      Silver: en 2025, 7 de los 8 clientes Gold quedaron por debajo de su objetivo del 95 %.</p>
+  </section>
+
+  <main class="lista">
+
+    <details>
+      <summary>
+        <span class="num">01</span>
+        <div class="titulo"><h3>Disponibilidad de personal</h3><p>Fuerte correlación negativa entre ausencias y cumplimiento del SLA.</p></div>
+        <span class="cifra">r = −0,92</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>Mes a mes, el % de agentes ausentes y el cumplimiento se mueven juntos (<b>r = −0,92</b>, 24 meses). En una
+          regresión con ausencias y calor a la vez (R² = 0,85), cada punto de ausencias se asocia con <b>0,48 puntos
+          menos</b> de cumplimiento (p &lt; 0,001); para el calor no se detecta un efecto propio significativo (p = 0,31).</p>
+        <h4>Interpretación</h4>
+        <p>Las temperaturas elevadas parecen afectar al cumplimiento, pero actúan como variable de confusión: los días de
+          calor coinciden con las vacaciones. Con las mismas ausencias, el calor duplica las incidencias graves de
+          Infraestructura (1,13 frente a 0,55 al día), aunque el equipo las absorbe sin perder SLA.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li>Gestionar el SLA de verano con la <b>política de vacaciones</b> (hallazgo 02).</li>
+          <li><b>Guardia de Infraestructura</b> los días con previsión de más de 35 °C.</li>
+        </ul>
+        <figure><img src="img/hallazgos/04_contexto_externo.png" alt="Ausencias del equipo, días de calor y cumplimiento del SLA mes a mes" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">02</span>
+        <div class="titulo"><h3>Dimensionamiento de plantilla</h3><p>Agentes disponibles estimados para alcanzar un cumplimiento del 93 % en agosto.</p></div>
+        <span class="cifra">31 de 35</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>Agosto es el mes con menos entrada (44,7 tickets por día laborable) y aun así el peor en cumplimiento (80,8 %;
+          79,0 % en 2025, con una media de 10,4 agentes ausentes). Para sostener un 93 %, la carga no debería superar
+          <b>1,60 tickets por agente y día</b> (R² = 0,67). Con la previsión de Prophet para agosto de 2026 (~49 tickets/día)
+          se estiman necesarios <b>31 agentes disponibles de 35</b>.</p>
+        <div class="desplaza"><table class="tabla">
+          <tr><th>Cumplimiento objetivo</th><th>90 %</th><th>92 %</th><th>93 %</th><th>94 %</th></tr>
+          <tr><td>Máx. agentes de vacaciones a la vez</td><td>6</td><td>5</td><td>4</td><td>3</td></tr>
+        </table></div>
+        <h4>Interpretación</h4>
+        <p>El problema de agosto es de <b>capacidad, no de demanda</b>, y es planificable: el volumen es estable y previsible.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li>Fijar un <b>cupo de vacaciones simultáneas</b> en agosto (4 para un 93 %) o cubrir el exceso con refuerzo temporal.</li>
+          <li>Revisar el cupo cada año con la previsión actualizada.</li>
+        </ul>
+        <p class="cautela">El cupo es una estimación basada en un modelo de 24 puntos mensuales, no una garantía de cumplimiento.</p>
+        <figure><img src="img/hallazgos/06_forecast.png" alt="Previsión de la demanda con Prophet y validación frente a 2025" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">03</span>
+        <div class="titulo"><h3>Predicción de incumplimientos</h3><p>El 10 % de los tickets con mayor riesgo concentra el 44,5 % de los incumplimientos.</p></div>
+        <span class="cifra">AUC 0,80</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>Regresión logística entrenada con 2024 y probada con 2025 (<b>AUC 0,80</b>). Cada reasignación multiplica por
+          <b>2,97</b> las <i>odds</i> de incumplir (la razón entre la probabilidad de incumplir y la de cumplir). Desarrollo,
+          al final de la cadena de escalados, incumple 1 de cada 3 tickets (32,7 %).</p>
+        <h4>Interpretación</h4>
+        <p>El incumplimiento no es un problema general (la mediana consume el 40–44 % del SLA), sino una cola larga
+          asociada a las esperas entre departamentos.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li><b>Lista diaria de escalado preventivo</b> con los tickets de más riesgo: al corte, los 15 primeros concentraban el 57 % de la penalización esperada.</li>
+          <li>Mejorar el <b>triaje en N1</b> para reducir reasignaciones.</li>
+        </ul>
+        <p class="cautela">Validación pendiente: el modelo usa el número final de reasignaciones y el departamento final del
+          ticket. En uso real solo se conocerían los valores hasta ese momento, así que el AUC es probablemente optimista.</p>
+        <figure><img src="img/hallazgos/07_riesgo.png" alt="Curva ROC del modelo de riesgo y odds ratio de cada variable" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">04</span>
+        <div class="titulo"><h3>Concentración de penalizaciones</h3><p>N1 concentra la mayor penalización pese a presentar la menor tasa de incumplimiento.</p></div>
+        <span class="cifra">36,6 %</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <div class="desplaza"><table class="tabla">
+          <tr><th>Departamento</th><th>Tickets medidos</th><th>% incumplimiento</th><th>% penalización</th></tr>
+          <tr><td>Service Desk N1</td><td>15.965 (65 %)</td><td><b>4,3 %</b> (el mejor)</td><td><b>36,6 %</b> (el mayor)</td></tr>
+          <tr><td>Desarrollo</td><td>1.030</td><td><b>32,7 %</b> (el peor)</td><td>14,8 %</td></tr>
+        </table></div>
+        <h4>Interpretación</h4>
+        <p>Es un <b>efecto volumen</b>: un porcentaje pequeño sobre un elevado volumen de tickets genera más incumplimientos
+          (686 en N1) que un porcentaje alto sobre pocos (337 en Desarrollo). La tasa indica dónde se concentran las
+          ineficiencias operativas; el importe, dónde se concentra el impacto económico. Los tickets P1 suponen solo el 1,4 %
+          de la penalización.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li>Impacto económico: 1 punto menos de incumplimiento en N1 ≈ 160 tickets menos en dos años (unos 80 al año).</li>
+          <li>Proceso: revisar la cadena de escalados hacia Desarrollo (hallazgo 03).</li>
+        </ul>
+        <figure><img src="img/hallazgos/03_pareto.png" alt="Pareto de la penalización por departamento y por cliente" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">05</span>
+        <div class="titulo"><h3>Riesgo contractual</h3><p>Clientes Gold por debajo de su objetivo del 95 % en 2025.</p></div>
+        <span class="cifra">7 de 8</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>Gold cumple entre el 92 y el 96 %, más que cualquier otro nivel, pero su objetivo es el 95 %: <b>7 de 8</b> clientes
+          Gold quedaron por debajo en 2025 (4 de 8 en 2024). El 43 % de sus sprints cae en tramo deficiente y otro 18 % queda
+          al borde. Hacen falta <b>14 de 22</b> clientes (los 8 Gold y 6 Silver) para sumar el 80 % de la penalización.</p>
+        <h4>Interpretación</h4>
+        <p>Mayor calidad de servicio, mayor exigencia contractual: la pérdida la marca el nivel de contrato, no unos pocos
+          clientes problemáticos.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li><b>Alerta de sprints «al borde»</b> en Gold y Silver: una intervención preventiva evita caer de tramo.</li>
+          <li>Valorar en la renovación si el objetivo del 95 % es sostenible con la plantilla actual.</li>
+        </ul>
+        <figure><img src="img/hallazgos/01_distribucion.png" alt="Distribución del consumo de SLA por nivel de contrato" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">06</span>
+        <div class="titulo"><h3>Impacto de los festivos</h3><p>Cumplimiento registrado en los tickets posteriores a festivos (93,1 % un lunes).</p></div>
+        <span class="cifra">87,0 %</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>El primer día laborable tras un festivo entran de media <b>68,9 tickets</b> frente a 55,5 un lunes normal
+          (<b>+24 %</b>; Mann-Whitney p = 3·10⁻⁵, 19 días post-festivo). Esos tickets cumplen el 87,0 % frente al 93,1 %, y
+          en el modelo de riesgo entrar tras un festivo multiplica por 1,99 las <i>odds</i> de incumplir.</p>
+        <h4>Interpretación</h4>
+        <p>La cola se acumula mientras no se atiende. Es un efecto predecible: los festivos se conocen con un año de antelación.</p>
+        <h4>Acción recomendada</h4>
+        <ul><li><b>Reforzar el turno</b> el primer día laborable tras cada festivo y puente, con prioridad para Gold y Silver.</li></ul>
+        <figure><img src="img/hallazgos/02_estacionalidad.png" alt="Tickets por día de la semana y efecto post-festivo" loading="lazy"></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">07</span>
+        <div class="titulo"><h3>Segmentación comercial</h3><p>Clientes Bronze candidatos a una revisión individual de sus condiciones.</p></div>
+        <span class="cifra">5 clientes</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Dato</h4>
+        <p>Agrupando a los clientes por su uso del servicio (K-Means, 3 grupos; silueta 0,33), <b>5 clientes Bronze</b> caen
+          en el grupo de los Gold y Silver: tienen 152–238 usuarios (el segmento Silver contempla clientes desde 200) y un
+          incumplimiento del 10–14 %. Aparte, 5 Bronze pequeños tienen un 4,2 % de P1, más del doble que el resto.</p>
+        <h4>Interpretación</h4>
+        <p>Su contrato no se ajusta a su uso real. Los perfiles son débiles: es una pista para revisar caso a caso, no una
+          segmentación cerrada.</p>
+        <h4>Acción recomendada</h4>
+        <ul>
+          <li><b>Gestión de cuentas:</b> revisar las condiciones de esos 5 clientes (paso a Silver, con un SLA acorde al uso).</li>
+          <li>Revisar los Bronze con muchos P1: urgencias reales o prioridad mal clasificada.</li>
+        </ul>
+        <figure><img src="img/hallazgos/05_clusters.png" alt="Perfiles de cliente obtenidos con K-Means" loading="lazy"></figure>
+      </div>
+    </details>
+
+  </main>
+
+  <details class="limitaciones">
+    <summary>
+      <div class="titulo"><h3>Rigor metodológico y limitaciones</h3><p>Qué demuestra el análisis y dónde están sus límites.</p></div>
+      <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="detalle" style="padding-left:22px">
+      <p style="margin-top:16px">El proyecto combina datos empresariales sintéticos con información meteorológica y calendarios
+        festivos reales. El generador incorpora <b>seis relaciones conocidas</b>, cuya detección y cuantificación permiten
+        evaluar la metodología.</p>
+      <h4>Limitaciones</h4>
+      <ul>
+        <li>Historial de dos años, insuficiente para caracterizar con robustez la estacionalidad anual.</li>
+        <li>Relaciones estadísticas que no permiten establecer conclusiones causales.</li>
+        <li>Segmentación de clientes con una capacidad de separación limitada (silueta de 0,33).</li>
+        <li>Posible fuga de información en el modelo de riesgo (reasignaciones y departamento finales).</li>
+        <li>Previsiones sujetas a incertidumbre y a los supuestos del modelo.</li>
+        <li>Impacto económico por ticket calculado mediante una regla de atribución de penalizaciones.</li>
+      </ul>
+      <p style="margin-top:12px">Los resultados deben interpretarse como evidencias obtenidas en un entorno simulado y como
+        propuestas que requerirían validación con datos reales antes de su aplicación empresarial.</p>
+    </div>
+  </details>
+
+  <p class="aviso">Proyecto demostrativo basado en datos empresariales sintéticos. Detalle completo en
+    <a href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain/blob/main/05_docs/insights_findings.md" target="_blank" rel="noopener">insights_findings.md</a>
+    y en el <a href="https://github.com/Merygonzalezisasa/servicedesk-sla-analytics-spain/blob/main/04_analysis/eda_completo.ipynb" target="_blank" rel="noopener">cuaderno de análisis</a>.</p>
+
+  <footer>
+    <div><strong>Rosmary González Isasa</strong> · Analista de datos</div>
+    <div>
+      <a href="https://www.linkedin.com/in/rosmary-gonzalez-isasa" target="_blank" rel="noopener">LinkedIn</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Merygonzalezisasa" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

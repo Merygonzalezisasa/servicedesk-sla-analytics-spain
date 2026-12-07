@@ -27,7 +27,7 @@ análisis en Python → hallazgos accionables**.
 | 2 | ¿Cuál es el balance económico y dónde se concentra la penalización? | Pareto ABC | **−68.066 €** en 2 años (−0,62 % de 10,97 M€); no hay 80/20: **14 de 22** clientes suman el 80 % |
 | 3 | ¿Los festivos y el calor cambian el volumen y el cumplimiento? | Mann-Whitney, regresión, control de la variable de confusión | Tras un festivo entra un **24 % más**; el calor **duplica** las incidencias de Infraestructura pero **no** mueve el SLA |
 | 4 | ¿Cuántos tickets entrarán y cuántos agentes hacen falta en agosto? | Prophet (validado: error medio 6 tickets/día) | ~**3.400** tickets en el T1 2026; en agosto, **máximo 4 agentes de vacaciones a la vez** para sostener un 93 % |
-| 5 | ¿Qué tickets abiertos tienen más riesgo de incumplir? | Regresión logística (**AUC 0,80**) | Cada reasignación **triplica** el riesgo; el 10 % de tickets de más riesgo contiene el **44,5 %** de los incumplimientos |
+| 5 | ¿Qué tickets abiertos tienen más riesgo de incumplir? | Regresión logística (**AUC 0,80**) | Cada reasignación multiplica por **2,97** las *odds* de incumplir; el 10 % de tickets de más riesgo contiene el **44,5 %** de los incumplimientos |
 | 6 | ¿Qué perfiles de cliente hay y quién no encaja en su contrato? | K-Means (k = 3) | **5 clientes Bronze** tienen el tamaño y el servicio de un Silver |
 
 **Documentación:** [business case](05_docs/business_case.md) (contexto, contratos y limitaciones) ·
@@ -38,14 +38,15 @@ análisis en Python → hallazgos accionables**.
 
 Detalle completo, con datos, interpretación y acción, en [`05_docs/insights_findings.md`](05_docs/insights_findings.md).
 
-- **r = −0,92** entre las ausencias del equipo y el cumplimiento mensual: el SLA de verano lo decide la
-  **plantilla**, no el calor (con las mismas ausencias, los días de más de 35 °C cumplen igual).
-- **4 agentes** de vacaciones a la vez como máximo en agosto: con 10 fuera, en 2025 se cumplió solo el 79 %.
-- **×3** las probabilidades de incumplir por cada reasignación entre departamentos.
+- **r = −0,92** entre las ausencias del equipo y el cumplimiento mensual: la disponibilidad de personal es
+  el factor más asociado al SLA de verano (con las mismas ausencias, no se detecta efecto propio del calor).
+- **31 de 35** agentes disponibles en agosto (4 de vacaciones a la vez como máximo) para sostener un 93 %,
+  según el modelo de dimensionamiento; en 2025, con 10,4 ausentes de media, se cumplió el 79 %.
+- **×2,97** las *odds* de incumplir por cada reasignación entre departamentos.
 - **36,6 %** de la penalización la acumula Service Desk N1, el departamento que **mejor** cumple
   (4,3 % de incumplimiento): es un efecto volumen.
 - **+24 %** de tickets el día después de un festivo, que además cumplen peor (87,0 % frente a 93,1 %).
-- **5 clientes Bronze** reciben un servicio de Silver sin pagarlo: candidatos a subir de nivel.
+- **5 clientes Bronze** con un uso propio de Silver: candidatos a una revisión individual de sus condiciones.
 
 ## El informe de Power BI
 
